@@ -337,11 +337,6 @@ def get_students(_: str = Depends(admin)):
     )
 
 
-@app.post("/api/v1/students", status_code=410)
-def direct_student_creation_is_disabled(_: str = Depends(admin)):
-    raise HTTPException(410, "Create new students through the registration queue.")
-
-
 @app.put("/api/v1/students/{student_id}")
 async def edit_student(student_id: int, payload: StudentUpdate, _: str = Depends(admin)):
     try:
@@ -1069,12 +1064,6 @@ async def complete_verification(payload: VerificationComplete, x_device_token: s
     if status == "verified":
         await hub.send("attendance.changed", {"event_id": payload.event_id})
     return {"event_id": payload.event_id, "status": status, "created": created}
-
-
-@app.post("/api/v1/scans", status_code=410)
-def direct_nfc_attendance_is_disabled(x_device_token: str | None = Header(default=None)):
-    device(x_device_token)
-    raise HTTPException(410, "Use verification/start and verification/complete to record a face-verified check-in.")
 
 
 @app.delete("/api/v1/scans")
