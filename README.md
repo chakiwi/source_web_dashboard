@@ -48,11 +48,11 @@ The Linux setup remains available through `python setup.py`; run the server usin
 - `backend/app/main.py` — FastAPI endpoints, device flow, admin endpoints, and WebSocket events.
 - `database/` — SQLite schema, migrations, repository functions, and seed utilities.
 - `frontend/` — React + TypeScript dashboard source and production build output.
-- `setup.bat` / `setup_windows.ps1` — clean-Windows bootstrapper.
+- `render.yaml` — Render Cloud blueprint for 1-click deployment.
+- `Dockerfile` / `docker-compose.yml` — multi-stage container packaging with persistent SQLite volume.
+- `setup.bat` / `setup_windows.ps1` — clean-Windows offline bootstrapper.
 - `start.bat` / `main_windows.py` — Windows server launcher.
-- `docs/API_CONTRACT.md` — API payloads and endpoints.
-- `docs/NETWORK_AND_ESP32.md` — LAN and device communication flow.
 
 ## Security
 
-Do not upload `.env` or share its contents. Change credentials if the `.env` file is exposed. Use the server on a trusted private LAN only; this project is not a hardened public-Internet deployment.
+Do not upload `.env` or share its contents. Change credentials if the `.env` file is exposed. When deploying publicly (Render or VPS), always serve behind HTTPS and set strong `ADMIN_PASSWORD`, `APP_SECRET`, and `DEVICE_TOKEN` values.

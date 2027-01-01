@@ -450,7 +450,25 @@ try {
 import fastapi, uvicorn, pydantic, dotenv, serial, httpx
 print("Backend imports: OK")
 '@ 'Verify backend packages'
-    Invoke-Python @('-X', 'utf8', 'scripts\check_lan_security.py') 'Validate local LAN security settings'
+    Invoke-PythonScript @'
+import os
+from dotenv import load_dotenv
+load_dotenv('.env', override=True)
+errors = []
+if os.getenv('ADMIN_PASSWORD', '') in ('', 'attenda123', 'admin', 'password'):
+    errors.append('ADMIN_PASSWORD con de mac dinh')
+secret = os.getenv('APP_SECRET', '')
+if len(secret) < 32 or secret.startswith('replace-'):
+    errors.append('APP_SECRET phai la chuoi ngau nhien >= 32 ky tu')
+device = os.getenv('DEVICE_TOKEN', '')
+if len(device) < 20 or device.startswith('replace-') or device in ('demo-device-token-change-me', 'device-token', 'changeme'):
+    errors.append('DEVICE_TOKEN can doi thanh khoa moi >= 20 ky tu')
+if errors:
+    for e in errors:
+        print('[SECURITY]', e)
+    raise SystemExit(1)
+print('Secrets meet local LAN checks.')
+'@ 'Validate local LAN security settings'
 
     Write-Section 'STEP 6/8 - INITIALIZE SQLITE'
     Invoke-PythonScript @'
