@@ -1,5 +1,22 @@
 # Attenda — AIoT Attendance System
 
+## Deploy your own copy (no coding required)
+
+**Option A – Render (online, free tier):**
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/chakiwi/source_web_dashboard)
+
+Click the button, sign in with GitHub, enter `ADMIN_PASSWORD` and `DEVICE_TOKEN`, then press Deploy. Free tier sleeps after 15 min idle and resets the database on restart (`DEMO_MODE=true` reloads sample data).
+
+**Option B – Docker (any PC / VPS, data persisted):**
+
+```
+cp .env.example .env      # edit ADMIN_PASSWORD, APP_SECRET, DEVICE_TOKEN
+docker compose up -d --build
+```
+Open `http://localhost:8000`. SQLite is stored in the `attenda-data` volume.
+
+**Option C – Windows 11 offline:** see the section below.
+
 ## Windows 11: first-time setup
 
 The Windows distribution is designed for a clean Windows 11 PC. The user does **not** need to install Python, Node.js, npm, or a virtual-environment tool manually.

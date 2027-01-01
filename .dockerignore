@@ -1,0 +1,12 @@
+.git
+.env
+.venv
+node_modules
+frontend/dist
+*.db
+*.sqlite
+firmware
+docs
+tests
+simulator
+scripts

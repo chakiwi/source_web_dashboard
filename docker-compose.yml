@@ -1,0 +1,12 @@
+services:
+  attenda:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file: .env          # copy từ .env.example rồi đổi mật khẩu/token
+    volumes:
+      - attenda-data:/data  # giữ SQLite khi xóa/tạo lại container
+    restart: unless-stopped
+
+volumes:
+  attenda-data:
