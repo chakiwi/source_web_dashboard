@@ -17,6 +17,6 @@ services:
         generateValue: true
       - key: DEVICE_TOKEN
         sync: false
-      # true: mỗi lần khởi động tự nạp dữ liệu mẫu (free tier mất DB khi restart)
+      # false: database trống sạch khi khởi động (đổi thành "true" nếu muốn tự nạp 12 sinh viên mẫu)
       - key: DEMO_MODE
-        value: "true"
+        value: "false"

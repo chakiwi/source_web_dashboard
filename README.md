@@ -5,7 +5,7 @@
 **Option A – Render (online, free tier):**
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/chakiwi/source_web_dashboard)
 
-Click the button, sign in with GitHub, enter `ADMIN_PASSWORD` and `DEVICE_TOKEN`, then press Deploy. Free tier sleeps after 15 min idle and resets the database on restart (`DEMO_MODE=true` reloads sample data).
+Click the button, sign in with GitHub, enter `ADMIN_PASSWORD` and `DEVICE_TOKEN`, then press Deploy. Free tier sleeps after 15 min idle and resets the database on restart (`DEMO_MODE=false` starts with a clean empty database; set `DEMO_MODE=true` if you want 12 sample students preloaded).
 
 **Option B – Docker (any PC / VPS, data persisted):**
 
