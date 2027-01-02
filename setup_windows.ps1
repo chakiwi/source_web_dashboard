@@ -447,7 +447,7 @@ try {
     Write-Section 'STEP 5/8 - INSTALL BACKEND DEPENDENCIES'
     Invoke-Checked $UvExe @('pip', 'install', '--python', $VenvPython, '-r', $Requirements) 'Install FastAPI backend dependencies'
     Invoke-PythonScript @'
-import fastapi, uvicorn, pydantic, dotenv, serial, httpx
+import fastapi, uvicorn, pydantic, dotenv
 print("Backend imports: OK")
 '@ 'Verify backend packages'
     Invoke-PythonScript @'

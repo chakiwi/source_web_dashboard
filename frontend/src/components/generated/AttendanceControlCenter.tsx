@@ -705,7 +705,7 @@ export const AttendanceControlCenter = () => {
           </section>}
 
           {page === 'students' && <section className="a-panel a-full-panel">
-            <div className="a-panel-head"><div><h3>Student directory</h3><p>Only approved registrations appear here</p></div></div>
+            <div className="a-panel-head"><div><h3>Student directory</h3><p>Only approved registrations appear here</p></div><button className="a-button a-button--dark" onClick={() => openStudent()}><Plus size={16} /> Add student</button></div>
             <div className="a-toolbar">
               <div className="a-search"><Search size={18} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search by name, class, student ID, or UID..." aria-label="Search students" /></div>
               <span className="a-count-pill">{studentFiltered.length} students</span>
@@ -727,7 +727,7 @@ export const AttendanceControlCenter = () => {
           </section>}
 
           {page === 'registrations' && <section className="a-panel a-full-panel">
-            <div className="a-panel-head"><div><h3>Registration queue</h3><p>Reserved cards are linked to each student's registration before the student scans</p></div><div className="a-activity-actions"><span className="a-count-pill">{registrations.length} pending</span><button className="a-button a-button--dark" onClick={() => openStudent()}><Plus size={16} /> Add student</button></div></div>
+            <div className="a-panel-head"><div><h3>Registration queue</h3><p>Reserved cards are linked to each student's registration before the student scans</p></div><span className="a-count-pill">{registrations.length} pending</span></div>
             <div className="a-queue-summary">
               <div><strong>{registrations.filter((item) => item.status === 'waiting_for_scan').length}</strong><span>Waiting for scan</span></div>
               <div><strong>{registrations.filter((item) => item.status === 'captured').length}</strong><span>Ready for review</span></div>
